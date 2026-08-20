@@ -1,0 +1,98 @@
+<Window
+    x:Class="Locus.Shell.Wpf.ImageCropWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="调整背景壁纸展示区域"
+    Width="820"
+    Height="620"
+    WindowStyle="None"
+    AllowsTransparency="True"
+    Background="Transparent"
+    ShowInTaskbar="False"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterOwner">
+    <Border x:Name="RootBorder" CornerRadius="14" Background="#F012151B" Padding="20" BorderBrush="#25FFFFFF" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <!-- 标题栏 -->
+            <Grid Grid.Row="0" Margin="0,0,0,12" MouseLeftButtonDown="OnTitleBarMouseDown" Background="Transparent">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="调整背景壁纸展示区域" Foreground="#FFE6EDF3" FontSize="14" FontWeight="SemiBold" VerticalAlignment="Center" />
+                    <Border Background="#2558A6FF" CornerRadius="4" Padding="6,2" Margin="10,0,0,0" VerticalAlignment="Center">
+                        <TextBlock Text="固定 3:2 比例匹配主窗口" Foreground="#FF79C0FF" FontSize="11" />
+                    </Border>
+                </StackPanel>
+                <Button Content="✕" Width="28" Height="24" HorizontalAlignment="Right" VerticalAlignment="Center"
+                        Click="OnCancel" Style="{StaticResource TitleBarCloseButton}" FontSize="12" />
+            </Grid>
+
+            <!-- 图像裁切画布区域 -->
+            <Border Grid.Row="1" Background="#FF090B10" CornerRadius="8" BorderBrush="#FF252B36" BorderThickness="1" ClipToBounds="True"
+                    SizeChanged="OnCanvasSizeChanged">
+                <Canvas x:Name="CropCanvas" Background="Transparent"
+                        MouseMove="OnCanvasMouseMove"
+                        MouseLeftButtonUp="OnCanvasMouseUp"
+                        MouseLeave="OnCanvasMouseLeave">
+
+                    <!-- 底图 -->
+                    <Image x:Name="ImgDisplay" Stretch="Fill" IsHitTestVisible="False" />
+
+                    <!-- 4 个半透明暗色遮罩层 -->
+                    <Rectangle x:Name="MaskTop" Fill="#A6000000" IsHitTestVisible="False" />
+                    <Rectangle x:Name="MaskBottom" Fill="#A6000000" IsHitTestVisible="False" />
+                    <Rectangle x:Name="MaskLeft" Fill="#A6000000" IsHitTestVisible="False" />
+                    <Rectangle x:Name="MaskRight" Fill="#A6000000" IsHitTestVisible="False" />
+
+                    <!-- 选区框架 -->
+                    <Border x:Name="CropFrame" BorderBrush="#FF58A6FF" BorderThickness="2"
+                            Background="#01000000" Cursor="SizeAll"
+                            MouseLeftButtonDown="OnCropFrameMouseDown">
+                        <Grid IsHitTestVisible="False">
+                            <!-- 九宫格辅助虚线 -->
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="*" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Rectangle Grid.Row="0" Grid.ColumnSpan="3" VerticalAlignment="Bottom" Height="1" Fill="#4058A6FF" />
+                            <Rectangle Grid.Row="1" Grid.ColumnSpan="3" VerticalAlignment="Bottom" Height="1" Fill="#4058A6FF" />
+                            <Rectangle Grid.Column="0" Grid.RowSpan="3" HorizontalAlignment="Right" Width="1" Fill="#4058A6FF" />
+                            <Rectangle Grid.Column="1" Grid.RowSpan="3" HorizontalAlignment="Right" Width="1" Fill="#4058A6FF" />
+                        </Grid>
+                    </Border>
+
+                    <!-- 4 个角缩放手柄 -->
+                    <Border x:Name="HandleNW" Width="12" Height="12" CornerRadius="2" Background="#FFFFFFFF" BorderBrush="#FF58A6FF" BorderThickness="1.5"
+                            Cursor="SizeNWSE" MouseLeftButtonDown="OnHandleMouseDown" Tag="NW" />
+                    <Border x:Name="HandleNE" Width="12" Height="12" CornerRadius="2" Background="#FFFFFFFF" BorderBrush="#FF58A6FF" BorderThickness="1.5"
+                            Cursor="SizeNESW" MouseLeftButtonDown="OnHandleMouseDown" Tag="NE" />
+                    <Border x:Name="HandleSW" Width="12" Height="12" CornerRadius="2" Background="#FFFFFFFF" BorderBrush="#FF58A6FF" BorderThickness="1.5"
+                            Cursor="SizeNESW" MouseLeftButtonDown="OnHandleMouseDown" Tag="SW" />
+                    <Border x:Name="HandleSE" Width="12" Height="12" CornerRadius="2" Background="#FFFFFFFF" BorderBrush="#FF58A6FF" BorderThickness="1.5"
+                            Cursor="SizeNWSE" MouseLeftButtonDown="OnHandleMouseDown" Tag="SE" />
+                </Canvas>
+            </Border>
+
+            <!-- 底部操作栏 -->
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <TextBlock Text="💡 提示：在框内按住左键拖动位置，拖拽四角手柄等比例缩放选区" Foreground="#FF8B949E" FontSize="12" VerticalAlignment="Center" />
+
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="应用此选区" Click="OnConfirmCrop" Style="{StaticResource PillButton}" Padding="16,5"
+                            Background="#FF1F6FEB" BorderBrush="#FF388BFD" Foreground="White" />
+                    <Button Content="取消" Click="OnCancel" Margin="8,0,0,0" Style="{StaticResource PillButton}" Padding="14,5" />
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

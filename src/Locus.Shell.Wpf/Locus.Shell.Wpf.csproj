@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>Locus</AssemblyName>
+    <RootNamespace>Locus.Shell.Wpf</RootNamespace>
+    <ApplicationIcon>Assets\LocusLogo.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms 只用于托盘;移除其全局 using,避免与 WPF 的 Application/Brush/Color 等冲突,WinForms 类型一律全限定 -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\LocusLogo.ico" />
+    <Resource Include="Assets\LocusLogo.png" />
+    <Resource Include="Assets\icon-check.png" />
+    <Resource Include="Assets\icon-settings.png" />
+    <Resource Include="Assets\icon-show.png" />
+    <Resource Include="Assets\icon-exit.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Locus.Application\Locus.Application.csproj" />
+    <ProjectReference Include="..\Locus.Infrastructure\Locus.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
