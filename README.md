@@ -1,13 +1,14 @@
-﻿<div align="center">
-  <img src="src/Locus.Shell.Wpf/Assets/LocusLogo.png" alt="Locus Logo" width="100" />
+<div align="center">
+  <img src="assets/LocusLogo.png" alt="Locus Logo" width="120" />
   <h1>Locus</h1>
   <p><b>高质感 · 非侵入式 · 新一代本地虚拟工作区与高频文件归类神器</b></p>
 
   <p>
-    <img src="https://img.shields.io/badge/.NET-10.0-512BD4?logo=dotnet" alt=".NET 10" />
-    <img src="https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows" alt="Windows" />
-    <img src="https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite" alt="SQLite" />
-    <img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License" />
+    <a href="https://github.com/jiezou-1/Locus/releases"><img src="https://img.shields.io/badge/Release-v2.0.0-58A6FF?style=flat-square&logo=windows" alt="Release" /></a>
+    <img src="https://img.shields.io/badge/.NET-10.0-512BD4?style=flat-square&logo=dotnet" alt=".NET 10" />
+    <img src="https://img.shields.io/badge/Platform-Windows%2010%20%7C%2011-0078D6?style=flat-square&logo=windows" alt="Windows" />
+    <img src="https://img.shields.io/badge/Database-SQLite%203-003B57?style=flat-square&logo=sqlite" alt="SQLite" />
+    <img src="https://img.shields.io/badge/License-MIT-3FB950?style=flat-square" alt="License" />
   </p>
 </div>
 
